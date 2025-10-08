@@ -1,2 +1,46 @@
-<h1>Users#new</h1>
-<p>Find me in app/views/users/new.html.erb</p>
+<div class="container mx-auto max-w-lg mt-10 p-8 bg-white rounded-xl shadow-lg">
+    <h2 class="text-3xl font-bold text-[#E9826F] mb-6 text-center">新規ユーザー登録</h2>
+
+    <%= form_with model: @user, url: users_path, class: "space-y-4" do |f| %>
+        
+        <!-- エラーメッセージの表示（あれば） -->
+        <% if @user.errors.any? %>
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                <p class="font-bold">エラーが <%= @user.errors.count %> 件あります:</p>
+                <ul class="list-disc list-inside mt-2">
+                    <% @user.errors.full_messages.each do |message| %>
+                        <li><%= message %></li>
+                    <% end %>
+                </ul>
+            </div>
+        <% end %>
+
+        <!-- ユーザー名入力欄 -->
+        <div>
+            <%= f.label :username, "ユーザー名", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.text_field :username, class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" %>
+        </div>
+
+        <!-- メールアドレス入力欄 -->
+        <div>
+            <%= f.label :email, "メールアドレス", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.email_field :email, class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" %>
+        </div>
+
+        <!-- パスワード入力欄 -->
+        <div>
+            <%= f.label :password, "パスワード", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.password_field :password, class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" %>
+        </div>
+        
+        <!-- パスワード確認入力欄 -->
+        <div>
+            <%= f.label :password_confirmation, "パスワード確認", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.password_field :password_confirmation, class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" %>
+        </div>
+
+        <!-- 送信ボタン -->
+        <%= f.submit "アカウント作成", class: "w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#4B7777] hover:bg-[#3A5F5F] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4B7777] transition-colors duration-200 cursor-pointer" %>
+    <% end %>
+
+</div>

@@ -3,6 +3,10 @@
   <head>
     <title>BabyAnimals</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    
+    <!-- ここにTailwind CSSのCDNを追加します -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -11,6 +15,36 @@
   </head>
 
   <body>
+    <header class="flex justify-between items-center p-4 bg-white shadow-md mb-8">
+        <!-- アプリ名/ロゴ -->
+        <h1 class="text-2xl font-bold text-[#E9826F]">
+            <%= link_to 'Babies\' Zoo', root_path %>
+        </h1>
+
+        <!-- ナビゲーション -->
+        <nav class="flex space-x-4 items-center">
+            <% if logged_in? %>
+                <!-- ログイン中の表示 -->
+                
+                <!-- 1. おでかけリスト (主要機能) -->
+                <%= link_to 'おでかけリスト', '#', class: 'text-gray-700 hover:text-[#4B7777] font-medium' %>
+                
+                <!-- 2. 成長アルバム (投稿) -->
+                <%= link_to 'アルバム投稿', '#', class: 'text-gray-700 hover:text-[#4B7777] font-medium' %>
+
+                <!-- 3. ログアウトボタン -->
+                <%= button_to 'ログアウト', logout_path, method: :delete, class: 'bg-[#E9826F] text-white py-2 px-4 rounded-lg font-semibold hover:bg-[#D77668] transition-colors duration-200 shadow-md' %>
+            <% else %>
+                <!-- ログアウト中の表示 -->
+
+                <!-- 1. 新規登録 -->
+                <%= link_to '新規登録', new_user_path, class: 'text-gray-700 hover:text-[#4B7777] font-medium' %>
+
+                <!-- 2. ログインボタン -->
+                <%= link_to 'ログイン', login_path, class: 'bg-[#4B7777] text-white py-2 px-4 rounded-lg font-semibold hover:bg-[#3A5D5D] transition-colors duration-200 shadow-md' %>
+            <% end %>
+        </nav>
+    </header>
     <%= yield %>
   </body>
 </html>

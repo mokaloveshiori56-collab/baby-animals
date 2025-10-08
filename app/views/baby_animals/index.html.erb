@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babies' Zoo | 赤ちゃん動物一覧</title>
+    <!-- Tailwind CSS の読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDF7F5;
+            color: #333;
+        }
+    </style>
+</head>
+<body class="p-6">
+
+    <!-- Header -->
+    <header class="flex justify-between items-center mb-10">
+        <h1 class="text-3xl font-bold text-[#E9826F]">Babies' Zoo</h1>
+        <nav>
+            <!-- 認証機能実装後にリンクを有効にします -->
+            <a href="#" class="text-sm font-medium text-gray-600 hover:text-[#E9826F] transition-colors duration-200">おでかけリスト</a>
+            <a href="#" class="text-sm font-medium text-gray-600 hover:text-[#E9826F] transition-colors duration-200 ml-4">ログイン</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto">
+        <h2 class="text-2xl font-bold text-[#4B7777] mb-6 text-center">最新の動物の赤ちゃん情報</h2>
+
+        <!-- Baby Cards Container -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- @baby_animals のデータをループ処理で表示 -->
+            <% @baby_animals.each do |baby| %>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-200">
+                    <!-- image_url カラムの値を表示 -->
+                    <img src="<%= baby.image_url %>" alt="<%= baby.name %>の写真" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <!-- 名前と種類を表示 -->
+                        <h3 class="text-xl font-bold text-[#4B7777] mb-2"><%= baby.name %> (<%= baby.species %>)</h3>
+                        <p class="text-sm text-gray-500 mb-4">
+                            <!-- 生年月日を「YYYY年MM月DD日」形式で表示 -->
+                            <span class="font-medium">生まれた日:</span> <%= baby.birth_date.strftime("%Y年%m月%d日") %><br>
+                            <!-- 動物園名と都道府県を表示 -->
+                            <span class="font-medium">動物園:</span> <%= baby.zoo_name %> (<%= baby.prefecture %>)
+                        </p>
+                        <div class="flex flex-col space-y-2">
+                            <!-- おでかけリスト機能（認証後に有効） -->
+                            <button class="w-full bg-[#E9826F] text-white py-3 rounded-xl font-semibold shadow-md hover:bg-[#D77668] transition-colors duration-200">おでかけリストに追加</button>
+                            <!-- 詳細/アルバム機能（後で実装） -->
+                            <a href="#" class="w-full text-[#4B7777] border border-[#4B7777] text-center py-3 rounded-xl font-semibold hover:bg-[#F0F5F5] transition-colors duration-200">成長アルバムを見る</a>
+                        </div>
+                    </div>
+                </div>
+            <% end %>
+
+        </div>
+    </main>
+</body>
+</html>

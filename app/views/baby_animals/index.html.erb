@@ -41,7 +41,7 @@
                         </p>
                         <div class="flex flex-col space-y-2">
                             <!-- おでかけリスト機能（認証後に有効） -->
-                            <button class="w-full bg-[#E9826F] text-white py-3 rounded-xl font-semibold shadow-md hover:bg-[#D77668] transition-colors duration-200">おでかけリストに追加</button>
+                            <%= button_to 'おでかけリストに追加', bookmarks_path(baby_animal_id: baby.id), method: :post, class: 'w-full bg-[#E9826F] text-white py-3 rounded-xl font-semibold shadow-md hover:bg-[#D77668] transition-colors duration-200' %>
                             <!-- 詳細/アルバム機能（後で実装） -->
                             <a href="#" class="w-full text-[#4B7777] border border-[#4B7777] text-center py-3 rounded-xl font-semibold hover:bg-[#F0F5F5] transition-colors duration-200">成長アルバムを見る</a>
                         </div>

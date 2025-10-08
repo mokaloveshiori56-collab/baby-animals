@@ -1,5 +1,9 @@
 class SessionsController < ApplicationController
   
+  include SessionsHelper
+
+  helper_method :current_user, :logged_in?
+  
   # GET /login (ログインフォームの表示)
   def new
     # フォームを表示するだけなので、処理は特に不要

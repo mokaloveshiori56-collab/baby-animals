@@ -3,6 +3,17 @@
 
     <%= form_with model: @baby_animal, url: admin_babies_path, local: true, class: "space-y-4" do |f| %>
         
+        <% if @baby_animal.errors.any? %>
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative">
+                <p class="font-bold">登録に失敗しました。</p>
+                <ul class="list-disc list-inside mt-2">
+                    <% @baby_animal.errors.full_messages.each do |message| %>
+                        <li><%= message %></li>
+                    <% end %>
+                </ul>
+            </div>
+        <% end %>
+        
         <div>
             <%= f.label :name, "名前", class: "block text-sm font-medium text-gray-700" %>
             <%= f.text_field :name, id: "baby_animal_name", class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md" %>

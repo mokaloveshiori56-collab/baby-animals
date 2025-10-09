@@ -1,2 +1,35 @@
-<h1>Bookmarks#index</h1>
-<p>Find me in app/views/bookmarks/index.html.erb</p>
+<div class="container mx-auto mt-10 p-6">
+    <h2 class="text-3xl font-bold text-[#4B7777] mb-8 text-center">
+        <%= current_user.username %> のおでかけリスト
+    </h2>
+
+    <% if @bookmarks.empty? %>
+        <div class="text-center p-8 border-2 border-dashed border-gray-300 rounded-lg bg-white shadow-sm">
+            <p class="text-xl text-gray-500">
+                現在、おでかけリストに登録された赤ちゃん動物はいません。
+            </p>
+            <%= link_to '最新の赤ちゃんを探す', root_path, class: 'mt-4 inline-block text-[#E9826F] hover:underline' %>
+        </div>
+    <% else %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% @bookmarks.each do |bookmark| %>
+                <% baby = bookmark.baby_animal %>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-200">
+                    <img src="<%= baby.image_url %>" alt="<%= baby.name %>の写真" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-[#4B7777] mb-2"><%= baby.name %> (<%= baby.species %>)</h3>
+                        <p class="text-sm text-gray-500 mb-4">
+                            <span class="font-medium">生まれた日:</span> <%= baby.birth_date.strftime("%Y年%m月%d日") %><br>
+                            <span class="font-medium">動物園:</span> <%= baby.zoo_name %> (<%= baby.prefecture %>)
+                        </p>
+                        <div class="flex flex-col space-y-2">
+                            <a href="#" class="w-full text-[#4B7777] border border-[#4B7777] text-center py-3 rounded-xl font-semibold hover:bg-[#F0F5F5] transition-colors duration-200">詳細を見る</a>
+
+                            <%= button_to 'リストから削除', bookmark, method: :delete, data: { confirm: 'リストから削除しますか？' }, class: 'w-full bg-gray-300 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-400 transition-colors duration-200' %>
+                        </div>
+                    </div>
+                </div>
+            <% end %>
+        </div>
+    <% end %>
+</div>

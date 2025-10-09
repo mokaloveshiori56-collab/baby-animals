@@ -1,0 +1,35 @@
+div class="container mx-auto max-w-lg mt-10 p-8 bg-white rounded-xl shadow-lg">
+    <h2 class="text-3xl font-bold text-[#E9826F] mb-6 text-center">
+        「<%= @baby_animal.name %>」の成長記録を投稿
+    </h2>
+
+    <%= form_with model: @album_post, url: album_posts_path, local: true, class: "space-y-6" do |f| %>
+        
+        <% if @album_post.errors.any? %>
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative">
+                <p class="font-bold">投稿に失敗しました。</p>
+                <ul class="list-disc list-inside mt-2">
+                    <% @album_post.errors.full_messages.each do |message| %>
+                        <li><%= message %></li>
+                    <% end %>
+                </ul>
+            </div>
+        <% end %>
+
+        <%= f.hidden_field :baby_animal_id, value: @baby_animal.id %>
+
+        <div>
+            <%= f.label :caption, "成長の様子やマイルストーンを入力", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.text_area :caption, rows: 5, class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" %>
+        </div>
+
+        <div class="border-2 border-dashed border-gray-300 p-4 rounded-md text-center bg-gray-50">
+            <p class="text-gray-500">【ToDo: Active Storage導入後に写真/動画入力欄を実装します】</p>
+            </div>
+
+        <%= f.submit "アルバムに投稿する", class: "w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-[#4B7777] hover:bg-[#3A5F5F] transition-colors duration-200 cursor-pointer" %>
+    <% end %>
+
+    <%= link_to '戻る', root_path, class: 'mt-4 block text-center text-sm text-gray-500 hover:text-[#E9826F] transition-colors duration-200' %>
+
+</div>

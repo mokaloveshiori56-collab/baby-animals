@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get 'album_posts/new'
+  get 'album_posts/create'
   
   # ==================================
   # 運営者（Admin）向けのルーティング
@@ -30,6 +32,7 @@ Rails.application.routes.draw do
   # ブックマーク（おでかけリスト）関連
   resources :bookmarks, only: [:create, :destroy, :index]
 
+  resources :album_posts, only: [:new, :create]
   # ==================================
   # Rails初期設定
   # ==================================

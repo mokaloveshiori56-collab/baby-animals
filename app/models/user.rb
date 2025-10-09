@@ -5,6 +5,7 @@ class User < ApplicationRecord
   validates :username, presence: true, uniqueness: true
 
   has_many :bookmarks, dependent: :destroy
+  has_many :album_posts, dependent: :destroy
   has_many :baby_animals, through: :bookmarks
 
   def bookmark?(baby_animal)

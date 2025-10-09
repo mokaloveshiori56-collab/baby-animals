@@ -1,0 +1,2 @@
+module AlbumPostsHelper
+end

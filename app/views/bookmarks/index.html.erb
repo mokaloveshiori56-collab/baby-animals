@@ -23,7 +23,8 @@
                             <span class="font-medium">動物園:</span> <%= baby.zoo_name %> (<%= baby.prefecture %>)
                         </p>
                         <div class="flex flex-col space-y-2">
-                            <a href="#" class="w-full text-[#4B7777] border border-[#4B7777] text-center py-3 rounded-xl font-semibold hover:bg-[#F0F5F5] transition-colors duration-200">詳細を見る</a>
+                            <%= link_to '詳細を見る', baby_animal_path(baby), class: 'w-full text-[#4B7777] border border-[#4B7777] text-center py-3 rounded-xl font-semibold hover:bg-[#F0F5F5] transition-colors duration-200' %>
+
 
                             <%= button_to 'リストから削除', bookmark, method: :delete, data: { confirm: 'リストから削除しますか？' }, class: 'w-full bg-gray-300 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-400 transition-colors duration-200' %>
                         </div>

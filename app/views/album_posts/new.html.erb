@@ -1,4 +1,4 @@
-div class="container mx-auto max-w-lg mt-10 p-8 bg-white rounded-xl shadow-lg">
+<div class="container mx-auto max-w-lg mt-10 p-8 bg-white rounded-xl shadow-lg">
     <h2 class="text-3xl font-bold text-[#E9826F] mb-6 text-center">
         「<%= @baby_animal.name %>」の成長記録を投稿
     </h2>
@@ -15,7 +15,6 @@ div class="container mx-auto max-w-lg mt-10 p-8 bg-white rounded-xl shadow-lg">
                 </ul>
             </div>
         <% end %>
-
         <%= f.hidden_field :baby_animal_id, value: @baby_animal.id %>
 
         <div>
@@ -24,8 +23,9 @@ div class="container mx-auto max-w-lg mt-10 p-8 bg-white rounded-xl shadow-lg">
         </div>
 
         <div class="border-2 border-dashed border-gray-300 p-4 rounded-md text-center bg-gray-50">
-            <p class="text-gray-500">【ToDo: Active Storage導入後に写真/動画入力欄を実装します】</p>
-            </div>
+            <%= f.label :photo, "写真または動画を選択", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= f.file_field :photo, class: "w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#E9826F] file:text-white hover:file:bg-[#D77668]" %>
+        </div>
 
         <%= f.submit "アルバムに投稿する", class: "w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-[#4B7777] hover:bg-[#3A5F5F] transition-colors duration-200 cursor-pointer" %>
     <% end %>

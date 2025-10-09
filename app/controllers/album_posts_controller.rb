@@ -36,7 +36,7 @@ class AlbumPostsController < ApplicationController
 
   def album_post_params
     # photo_url は Active Storage 未導入のため、現在は caption と baby_animal_id のみを許可
-    params.require(:album_post).permit(:caption, :baby_animal_id)
+    params.require(:album_post).permit(:caption, :baby_animal_id, :photo)
   end
 
   # ApplicationControllerなどに定義済みのログインチェックメソッドをここで再利用

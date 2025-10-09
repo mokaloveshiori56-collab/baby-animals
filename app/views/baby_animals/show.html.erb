@@ -1,0 +1,65 @@
+<div class="container mx-auto mt-10 p-6">
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
+        
+        <div class="md:flex">
+            <div class="md:shrink-0">
+                <img src="<%= @baby_animal.image_url %>" alt="<%= @baby_animal.name %>の写真" class="h-64 w-full object-cover md:w-64">
+            </div>
+            <div class="p-8">
+                <h1 class="text-4xl font-extrabold text-[#4B7777] mb-2">
+                    <%= @baby_animal.name %>
+                </h1>
+                <p class="text-xl font-medium text-[#E9826F] mb-4">
+                    <%= @baby_animal.species %>
+                </p>
+
+                <div class="text-lg text-gray-700 space-y-2">
+                    <p><span class="font-semibold">生まれた日:</span> <%= @baby_animal.birth_date.strftime("%Y年%m月%d日") %></p>
+                    <p><span class="font-semibold">動物園:</span> <%= @baby_animal.zoo_name %> (<%= @baby_animal.prefecture %>)</p>
+                    <p>
+                        <% if logged_in? %>
+                            <% if current_user.bookmark?(@baby_animal) %>
+                                <span class="text-sm font-semibold text-green-600">★ リストに登録済み</span>
+                                <%# 削除ボタン %>
+                                <%= button_to 'リストから削除', current_user.bookmarks.find_by(baby_animal: @baby_animal), method: :delete, class: 'bg-gray-300 text-sm py-1 px-3 rounded-full hover:bg-gray-400 mt-1', data: { turbo: false } %>
+                            <% else %>
+                                <%# 追加ボタン %>
+                                <%= button_to 'おでかけリストに追加', bookmarks_path(baby_animal_id: @baby_animal.id), method: :post, class: 'bg-[#4B7777] text-white py-2 px-4 rounded-lg hover:bg-[#3A5D5D] mt-2', data: { turbo: false } %>
+                            <% end %>
+                        <% else %>
+                            <span class="text-sm text-gray-500 italic">おでかけリスト機能はログイン後にご利用いただけます。</span>
+                        <% end %>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="p-8 border-t border-gray-200">
+            <h2 class="text-2xl font-bold text-[#4B7777] mb-4">
+                成長アルバム
+            </h2>
+            
+            <%# 投稿フォームへのリンク %>
+            <% if logged_in? %>
+                <%= link_to "新しい成長記録を投稿する", new_album_post_path(baby_animal_id: @baby_animal.id), class: "inline-block bg-[#E9826F] text-white py-2 px-4 rounded-lg mb-6 hover:bg-[#D77668] transition-colors duration-200" %>
+            <% end %>
+
+            <%# 投稿一覧 %>
+            <% if @album_posts.empty? %>
+                <p class="text-gray-500">まだ成長記録の投稿はありません。</p>
+            <% else %>
+                <div class="space-y-6">
+                    <% @album_posts.each do |post| %>
+                        <div class="border-b pb-4">
+                            <p class="text-gray-800 text-lg mb-1"><%= post.caption %></p>
+                            <p class="text-sm text-gray-500">
+                                投稿者: <span class="font-medium"><%= post.user.username %></span> 
+                                (<%= l post.created_at, format: :short %>)
+                            </p>
+                        </div>
+                    <% end %>
+                </div>
+            <% end %>
+        </div>
+    </div>
+</div>

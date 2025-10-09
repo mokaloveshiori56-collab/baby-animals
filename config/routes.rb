@@ -20,6 +20,7 @@ Rails.application.routes.draw do
   
   # アプリのトップページ ("/")
   root 'baby_animals#index'
+  resources :baby_animals, only: [:index, :show]
 
   # ユーザー認証関連
   resources :users, only: [:new, :create] # 新規登録フォームと処理

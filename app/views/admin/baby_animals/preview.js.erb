@@ -1,0 +1,19 @@
+document.getElementById('preview-area').innerHTML = '';
+
+// 受け取ったHTMLを挿入するためのコンテナを作成
+const container = document.createElement('div');
+container.innerHTML = `<div class="p-4 border-2 border-dashed border-[#E9826F] bg-white rounded-lg shadow-inner mt-6">
+    <h3 class="text-xl font-bold text-[#E9826F] mb-4">プレビュー</h3>
+    <div class="baby-card">
+        <img src="<%= @baby_animal.image_url.presence || 'https://placehold.co/600x400/D9D9D9/FFFFFF?text=No+Image' %>" alt="<%= @baby_animal.name %>" class="w-full h-48 object-cover rounded-md mb-3">
+        
+        <h4 class="text-lg font-bold text-[#4B7777]"><%= @baby_animal.name.presence || '名前なし' %> (<%= @baby_animal.species.presence || '種類なし' %>)</h4>
+        
+        <p class="text-sm text-gray-600">生まれた日: <%= @baby_animal.birth_date.present? ? @baby_animal.birth_date.strftime("%Y年%m月%d日") : '未定' %></p>
+        
+        <p class="text-sm text-gray-600">動物園: <%= @baby_animal.zoo_name.presence || '未定' %> (<%= @baby_animal.prefecture.presence || '未定' %>)</p>
+    </div>
+</div>`;
+
+// ページに挿入
+document.getElementById('preview-area').appendChild(container);

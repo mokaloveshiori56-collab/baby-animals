@@ -1,0 +1,80 @@
+<div class="container mx-auto max-w-2xl mt-8 p-8 bg-[#FDF7F5] rounded-xl shadow-2xl">
+    <h2 class="text-3xl font-bold text-[#4B7777] mb-6 text-center">赤ちゃん動物 情報登録フォーム (Admin)</h2>
+
+    <%= form_with model: @baby_animal, url: admin_babies_path, local: true, class: "space-y-4" do |f| %>
+        
+        <div>
+            <%= f.label :name, "名前", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.text_field :name, id: "baby_animal_name", class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md" %>
+        </div>
+
+        <div>
+            <%= f.label :species, "種類 (例: アジアゾウ, パンダ)", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.text_field :species, id: "baby_animal_species", class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md" %>
+        </div>
+        
+        <div>
+            <%= f.label :birth_date, "生まれた日", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.date_field :birth_date, id: "baby_animal_birth_date", class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md" %>
+        </div>
+
+        <div>
+            <%= f.label :zoo_name, "動物園名", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.text_field :zoo_name, id: "baby_animal_zoo_name", class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md" %>
+        </div>
+
+        <div>
+            <%= f.label :prefecture, "都道府県", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.text_field :prefecture, id: "baby_animal_prefecture", class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md" %>
+        </div>
+
+        <div>
+            <%= f.label :image_url, "画像URL (プレースホルダー等)", class: "block text-sm font-medium text-gray-700" %>
+            <%= f.text_field :image_url, id: "baby_animal_image_url", class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md" %>
+        </div>
+
+        <button type="button" id="preview-button" class="w-full bg-[#E9826F] text-white py-3 rounded-md font-semibold hover:bg-[#D77668] transition-colors duration-200 shadow-md">
+            プレビューを見る (Ajax)
+        </button>
+
+        <div id="preview-area">
+            </div>
+
+        <%= f.submit "情報登録", class: "w-full bg-[#4B7777] text-white py-3 rounded-md font-semibold hover:bg-[#3A5D5D] transition-colors duration-200 shadow-lg mt-6" %>
+
+    <% end %>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('preview-button').addEventListener('click', function() {
+        // フォームデータを取得
+        const form = document.querySelector('form');
+        const formData = new FormData(form);
+        
+        // プレビュー用のURL
+        // RailsのルーティングヘルパーをJSに埋め込む
+        const previewUrl = '<%= admin_babies_preview_path %>';
+
+        // CSRFトークンを取得
+        const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content");
+
+        // Ajaxリクエストを送信 (fetch APIを使用)
+        fetch(previewUrl, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-Token': csrfToken,
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: formData
+        })
+        .then(response => response.text()) // 応答をテキストとして取得 (preview.js.erbの内容)
+        .then(jsCode => {
+            // プレビュー用ビュー (preview.js.erb) の内容をJavaScriptとして実行
+            eval(jsCode); 
+        })
+        .catch(error => console.error('Error during preview request:', error));
+    });
+});
+</script>

@@ -1,5 +1,5 @@
 default: &default
-  encoding: utf8mb4 # MySQLの新しいエンコーディング (utf8mb4) に推奨変更
+  encoding: utf8  # MySQLの新しいエンコーディング (utf8mb4) に推奨変更
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
 development:

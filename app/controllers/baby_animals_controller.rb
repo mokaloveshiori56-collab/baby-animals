@@ -18,7 +18,7 @@ class BabyAnimalsController < ApplicationController
     # --- 3. 誕生月での絞り込み ---
     if params[:month].present?
       # SQLのMONTH関数を使って、birth_dateから月を抽出
-      @baby_animals = @baby_animals.where("MONTH(birth_date) = ?", params[:month])
+      @baby_animals = @baby_animals.where("EXTRACT(MONTH FROM birth_date) = ?", params[:month])
     end
 
     # --- 4. 最終的なソートと表示 ---
@@ -47,9 +47,10 @@ class BabyAnimalsController < ApplicationController
   @start_date = @display_date.beginning_of_month
   @end_date = @display_date.end_of_month
   
+  # ★★★ このSQLクエリを修正します (PostgreSQL対応) ★★★
   # この月全体に該当する誕生日データを一括で取得
   @birthdays_in_month = BabyAnimal.where(
-    "MONTH(birth_date) = ?", @display_date.month
+    "EXTRACT(MONTH FROM birth_date) = ?", @display_date.month
   ).order(:birth_date)
 
   # カレンダーの構築に必要な日付の配列を作成
@@ -65,6 +66,6 @@ class BabyAnimalsController < ApplicationController
       wday: wday_index,
       birthdays: day_birthdays 
     }
+    end
    end
- end
 end

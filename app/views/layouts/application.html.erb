@@ -23,6 +23,8 @@
 
         <!-- ナビゲーション -->
         <nav class="flex space-x-4 items-center">
+          
+            <%= link_to '📅 誕生日カレンダー', calendar_baby_animals_path, class: 'text-gray-700 hover:text-[#4B7777] font-medium py-2 px-3 rounded-md hover:bg-gray-100 transition-colors duration-200' %>
             <% if logged_in? %>
                 <!-- ログイン中の表示 -->
                 

@@ -1,0 +1,81 @@
+<div class="container mx-auto mt-10 p-6">
+
+    <div class="max-w-4xl mx-auto mb-4 flex justify-between items-center">
+        
+        <%# 前月へ移動するリンク %>
+        <%# @display_date.prev_month.year/month を使ってパスを生成 %>
+        <%= link_to '◀︎ 前月へ', calendar_baby_animals_path(year: @display_date.prev_month.year, month: @display_date.prev_month.month), class: "text-lg text-[#E9826F] hover:text-[#D77668]" %>
+        
+        <h2 class="text-3xl font-bold text-[#4B7777]">
+            📅 <%= @display_date.year %>年 <%= @display_date.month %>月
+        </h2>
+        
+        <%# 翌月へ移動するリンク %>
+        <%= link_to '翌月へ ▶︎', calendar_baby_animals_path(year: @display_date.next_month.year, month: @display_date.next_month.month), class: "text-lg text-[#E9826F] hover:text-[#D77668]" %>
+        
+    </div>
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+        
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <%# wdays は [日, 月, 火, 水, 木, 金, 土] を表す配列として定義されていると仮定 %>
+                    <% wdays = ['日', '月', '火', '水', '木', '金', '土'] %>
+                    <% wdays.each_with_index do |day, index| %>
+                        <th class="px-3 py-3 text-xs font-medium uppercase tracking-wider <%= index == 0 ? 'text-red-500' : (index == 6 ? 'text-blue-500' : 'text-gray-500') %>">
+                            <%= day %>
+                        </th>
+                    <% end %>
+                </tr>
+            </thead>
+            
+            <tbody class="divide-y divide-gray-200">
+                <%# 1週間のカレンダーを構築 %>
+                <% week_data = [] %>
+                <%# 月の最初の日が始まるまでの空白を埋める %>
+                <% @start_date.wday.times do %>
+                    <% week_data << nil %>
+                <% end %>
+
+                <%# 日付データを配列に追加 %>
+                <% @calendar_days.each do |day| %>
+                    <% week_data << day %>
+                <% end %>
+                
+                <%# 配列を7個ずつにスライスして週ごとに表示 %>
+                <% week_data.each_slice(7) do |week| %>
+                    <tr>
+                        <% week.each do |day| %>
+                            <% if day.nil? %>
+                                <%# 月の最初と最後にある空白セル %>
+                                <td class="p-2 border border-gray-100 bg-gray-50"></td>
+                            <% else %>
+                                <%# 日付のセルにスタイルを適用 %>
+                                <td class="p-2 align-top h-28 border border-gray-100 <%= day[:wday] == 0 ? 'bg-red-50' : (day[:wday] == 6 ? 'bg-blue-50' : '') %>">
+                                    
+                                    <%# 日付の表示 %>
+                                    <div class="text-sm font-semibold mb-1 <%= day[:date] == Date.current ? 'bg-yellow-300 rounded-full w-6 text-center' : '' %>">
+                                        <%= day[:date].day %>
+                                    </div>
+                                    
+                                    <%# 誕生日情報の表示 %>
+                                    <% if day[:birthdays].any? %>
+                                        <div class="space-y-0.5">
+                                            <% day[:birthdays].each do |baby| %>
+                                                <%# 誕生日のリンクは詳細ページへ %>
+                                                <%= link_to baby.name, baby_animal_path(baby), class: "block text-xs font-medium text-[#E9826F] hover:underline truncate" %>
+                                            <% end %>
+                                        </div>
+                                    <% end %>
+                                </td>
+                            <% end %>
+                        <% end %>
+                    </tr>
+                <% end %>
+            </tbody>
+        </table>
+    </div>
+    
+    <%# トップページへのリンク %>
+    <%= link_to '最新情報に戻る', root_path, class: 'mt-6 block text-center text-[#4B7777] hover:underline' %>
+</div>

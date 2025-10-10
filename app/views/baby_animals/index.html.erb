@@ -1,8 +1,45 @@
 <main class="container mx-auto">
     <h2 class="text-2xl font-bold text-[#4B7777] mb-6 text-center">最新の動物の赤ちゃん情報</h2>
 
+    <div class="container mx-auto max-w-4xl mb-8 p-6 bg-white rounded-xl shadow-lg">
+        <h3 class="text-xl font-bold text-[#4B7777] mb-4">赤ちゃんを探す</h3>
+        
+        <%# GETメソッドで現在のindexアクションにフォームデータを送信します %>
+        <%= form_with url: baby_animals_path, method: :get, local: true, class: "space-y-4" do |f| %>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                
+                <%# 1. フリーワード検索 %>
+                <div>
+                    <%= f.label :keyword, "名前/種別/動物園名", class: "block text-sm font-medium text-gray-700" %>
+                    <%= f.text_field :keyword, value: params[:keyword], class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm" %>
+                </div>
+
+                <%# 2. 地域（都道府県）での絞り込み %>
+                <div>
+                    <%= f.label :prefecture, "地域", class: "block text-sm font-medium text-gray-700" %>
+                    <%# データベースからユニークな地域リストを取得し、ドロップダウンを作成 %>
+                    <%= f.select :prefecture, BabyAnimal.pluck(:prefecture).uniq, { include_blank: '全地域' }, { class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm" } %>
+                </div>
+
+                <%# 3. 誕生月での絞り込み %>
+                <div>
+                    <%= f.label :month, "誕生月", class: "block text-sm font-medium text-gray-700" %>
+                    <%# 1月〜12月のドロップダウンを作成 %>
+                    <%= f.select :month, (1..12).to_a.map { |m| [ "#{m}月", m ] }, { include_blank: '全て' }, { class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm" } %>
+                </div>
+
+            </div>
+
+            <div class="pt-2">
+                <%= f.submit "検索・絞り込み", class: "w-full bg-[#E9826F] text-white py-2 px-4 rounded-md font-semibold hover:bg-[#D77668] cursor-pointer" %>
+                <%= link_to 'リセット', baby_animals_path, class: "mt-2 block text-center text-sm text-gray-500 hover:underline" %>
+            </div>
+        <% end %>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
+        <%# @baby_animals のデータをループ処理で表示 (既存のコード) %>
         <% @baby_animals.each do |baby| %>
             <%# カード全体を詳細ページへのリンクで囲む %>
             <%= link_to baby_animal_path(baby), class: "block no-underline text-inherit" do %>
